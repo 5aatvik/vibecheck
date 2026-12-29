@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Matte Carbon (default) */
+:root {
+  color-scheme: dark;
+  --bg: 28 30 33;           /* #1c1e21 */
+  --surface: 36 38 43;      /* #24262b */
+  --surface-2: 46 49 55;    /* #2e3137 */
+  --border: 51 54 61;       /* #33363d */
+  --text: 214 213 204;      /* #d6d5cc */
+  --muted: 126 130 140;     /* #7e828c */
+  --accent: 226 183 20;     /* #e2b714 */
+  --code: 107 166 205;      /* #6ba6cd */
+  --success: 111 184 131;   /* #6fb883 */
+  --error: 209 95 106;      /* #d15f6a */
+
+  --syn-bg: 36 38 43;
+  --syn-key: #e2b714;
+  --syn-string: #9dbb93;
+  --syn-number: #d2a76a;
+  --syn-comment: #7e828c;
+  --syn-func: #e4e3da;
+  --syn-punct: #c9c8bf;
+}
+
+/* Matte Warm Paper */
+html:not(.dark) {
+  color-scheme: light;
+  --bg: 242 240 235;        /* #f2f0eb */
+  --surface: 250 249 245;   /* #faf9f5 */
+  --surface-2: 241 239 233;
+  --border: 222 218 208;    /* #dedad0 */
+  --text: 38 39 43;         /* #26272b */
+  --muted: 122 124 130;
+  --accent: 181 137 0;      /* #b58900 */
+  --code: 54 118 158;       /* matte steel blue, readable on paper */
+  --success: 69 130 82;
+  --error: 184 66 78;
+
+  --syn-bg: 246 244 239;
+  --syn-key: #8f6b00;
+  --syn-string: #3f6b3c;
+  --syn-number: #7a4b10;
+  --syn-comment: #8a8c91;
+  --syn-func: #26272b;
+  --syn-punct: #26272b;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.3);
+  color: rgb(var(--text));
+}
+
+:focus-visible {
+  outline: 1px solid rgb(var(--accent) / 0.9);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+
+  .card-muted {
+    @apply rounded-xl border border-line bg-surface-2/60;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-lg border px-4 py-2.5 font-mono text-sm lowercase tracking-tight transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply btn border-accent bg-accent font-medium text-[#171717] hover:brightness-[1.06] active:brightness-95;
+  }
+
+  .btn-quiet {
+    @apply btn border-line bg-transparent text-fg hover:border-accent/60 hover:text-accent;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[11px] lowercase tracking-tight;
+  }
+
+  .kbd {
+    @apply inline-flex items-center justify-center rounded border border-line bg-surface-2 px-1.5 py-px font-mono text-[10px] leading-4 text-muted;
+  }
+
+  .label-mono {
+    @apply font-mono text-[11px] lowercase tracking-wide text-muted;
+  }
+}
+
+.code-surface {
+  background: rgb(var(--syn-bg));
+}
+
+.tok-key { color: var(--syn-key); }
+.tok-string { color: var(--syn-string); }
+.tok-number { color: var(--syn-number); }
+.tok-comment { color: var(--syn-comment); font-style: italic; }
+.tok-func { color: var(--syn-func); }
+.tok-punct { color: var(--syn-punct); }
+.tok-plain { color: var(--syn-punct); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Flip card */
+.flip-scene {
+  perspective: 1600px;
+}
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes quiet-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.quiet-in {
+  animation: quiet-in 0.22s ease-out both;
+}
+
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+.bar-fill {
+  animation: bar-fill 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .flip-card { transition: none; }
+}

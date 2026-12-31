@@ -9,6 +9,10 @@
 next-env.d.ts
 .vercel
 *.pem
+/dist/
+/build/
+.env
+.env.*
 .env*.local
 .DS_Store
 npm-debug.log*
